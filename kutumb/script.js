@@ -52,14 +52,14 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.animation = 'fadeIn 0.6s ease-in';
+            entry.target.classList.add('fade-in-visible');
         }
     });
 }, observerOptions);
 
 // Observe sections
 document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
+    section.classList.add('fade-in-animated');
     observer.observe(section);
 });
 
@@ -75,6 +75,14 @@ style.textContent = `
             opacity: 1;
             transform: translateY(0);
         }
+    }
+
+    .fade-in-animated {
+        opacity: 0;
+    }
+
+    .fade-in-visible {
+        animation: fadeIn 0.6s ease-in forwards;
     }
 `;
 document.head.appendChild(style);
